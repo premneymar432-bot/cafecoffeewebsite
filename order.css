@@ -1,0 +1,76 @@
+/* General Styling */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #fdf6f0;
+  color: #333;
+  text-align: center;
+}
+
+header {
+  background: #6f4e37;
+  color: white;
+  padding: 1rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.menu-section {
+  margin: 2rem auto;
+  max-width: 1000px;
+}
+
+h2 {
+  color: #6f4e37;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #6f4e37;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* Grid Layout */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 0 1rem;
+}
+
+/* Menu Item Styling */
+.menu-item {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.menu-item img {
+  width:px;
+  height: 150px;
+  object-fit: cover;
+}
+
+.menu-item h3 {
+  margin: 0.5rem 0;
+  font-size: 1.2rem;
+  color: #6f4e37;
+}
+
+.menu-item p {
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+/* Hover Effects */
+.menu-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,72 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background: url('') no-repeat center center/cover;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  background-color:#fdf6f0;
+}
+
+.contact-container {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  padding: 30px 40px;
+  width: 380px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+  text-align: center;
+  color:white;
+  margin-bottom: 20px;
+  background-color:#5c3b1e;
+  border-radius: 10px;
+}
+
+form label {
+  display: block;
+  margin: 10px 0 5px;
+  color: #4a2e1b;
+  font-weight: 600;
+}
+
+form input, form select, form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bfa48f;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+form input:focus, form select:focus, form textarea:focus {
+  border-color: #5c3b1e;
+  box-shadow: 0 0 5px #a67c52;
+}
+
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 12px;
+  background-color: #5c3b1e;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #7a5230;
+}
+
+#responseMessage {
+  text-align: center;
+  margin-top: 10px;
+  color: #4a2e1b;
+  font-weight: 600;
+}

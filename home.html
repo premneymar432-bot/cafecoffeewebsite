@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>coffee website | codingprem</title> 
+    <!--linking google font awesom for icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <!-- linking swiper css -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--header/navbar-->
+    <header>
+        <nav class="navbar section-content">
+          <a href="#" class="nav-logo">
+            <h2 class="logo-text">🍵Café Coffee Day</h2>
+          </a>    
+          <ul class="nav-menu">
+            <button id="menu-close-button" class="fas fa-times"></button>
+
+            <li class="nav-iteam">
+                <a href="#" class="nav-link">Home</a>
+            </li>
+            <li class="nav-iteam">
+                <a href="#about" class="nav-link">About</a>
+            </li>
+            <li class="nav-iteam">
+                <a href="#menu" class="nav-link">Menu</a>
+            </li>
+            <li class="nav-iteam">
+                <a href="#testimonials" class="nav-link">Testimonials</a>
+            </li>
+            <li class="nav-iteam">
+                <a href="#gallery" class="nav-link">Gallery</a>
+            </li>
+            <li class="nav-iteam">
+                <a href="#contact" class="nav-link">Contact</a>    
+            </li>
+          </ul>
+
+          <button id="menu-open-button" class="fas fa-bars"></button>
+        </nav>
+    </header>
+    
+    <main>
+        <!-- hero section-->
+        <section class="hero-section">
+            <div class="section-content">
+               <div class="hero-details">
+                <h2 class="title">best coffee</h2>
+                <h3 class="subtaitle">make your day great with our special
+                     coffee</h3>
+                <p class="description">welcom to our coffee paradise,where 
+                    every bean teels a story and every cup sparks joy.</p>
+                    <div class="buttons">
+                        <a href="order.html " class="button order-now">Menu</a>
+                        <a href="contact.html" class="button contact-us">Order</a>
+                    </div> 
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="image/coffee3.png" alt="hero" class="hero-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- about section-->
+        <section class="about-section" id="about">
+            <div class="section-content">
+                <div class="about-image-wrapper">
+                    <img src="image/aboutus.jpg" alt="about" class="about-image">
+                </div>
+                <div class="about-details">
+                    <h2 class="section-title">about us</h2>
+                    <p>At Coffee House in Mandya we pride ourselves on being a go-to
+                       destination for coffee lovers and conversation seekers alike. we're
+                       dedicated to providing an exceptional coffee experience in a cozy and 
+                       inviting atmosphere, where guests can relax,unwind, and enjoy their time in comfort.
+                    </p>
+                    <div class="social-link-list">
+                        <a href="#" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- menu section -->
+        <section class="menu-section" id="menu">
+            <h2 class="section-title">Our Menu</h2>
+            <div class="section-content">
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <img src="image/hotcoffee.png" alt="Hot Beverages" class="menu-image">
+                        <h3 class="name">Hot Beverages</h3>
+                        <p class="text">Wide range of steaming hot coffee to make you fresh and light.</p>
+                    </li>
+                    <li class="menu-item">
+                        <img src="image/beverage1.png" alt="Hot Beverages" class="menu-image">
+                        <h3 class="name">Cold Beverages</h3>
+                        <p class="text">Juicey and frothy cold coffee to make you cool.</p>
+                    </li>
+                    <li class="menu-item">
+                        <img src="image/refreshment1.png" alt="Hot Beverages" class="menu-image">
+                        <h3 class="name">Refreshment</h3>
+                        <p class="text">Fruit and icy refreshing drink to make you feel refresh.</p>
+                    </li>
+                    <li class="menu-item">
+                        <img src="image/combos1.png" alt="Hot Beverages" class="menu-image">
+                        <h3 class="name">Special Combos</h3>
+                        <p class="text">Your favorite eating and drinking combinations.</p>
+                    </li>
+                    <li class="menu-item">
+                        <img src="image/dessert.png" alt="Hot Beverages" class="menu-image">
+                        <h3 class="name">Dessert</h3>
+                        <p class="text">Satiate your palate and take you on a culinary treat.</p>
+                    </li>
+                    <li class="menu-item">
+                        <img src="image/burger.png" alt="Hot Beverages" class="menu-image">
+                        <h3 class="name">Burger & French Fries</h3>
+                        <p class="text">Quick bites to satisfy your small size hunger.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- testimonials section -->
+        <section class="testimonials-section" id="testimonials">
+            <h2 class="section-title">Testimonials</h2>
+            <div class="section-content">
+                <div class="slider-container swiper">
+                    <div class="slider-wrapper">
+                        <ul class="testimonials-list swiper-wrapper">
+                            <li class="testimonial swiper-slide">
+                                <img src="image/lizard.jpg" alt="user" class="user-image">
+                                <h3 class="name">Mr.lizz</h3>
+                                <i class="feedback">"Loved french Fries roast. perfectly
+                                balanced and rich. will order again!"</i>
+                            </li>
+                            <li class="testimonial swiper-slide">
+                                <img src="image/ostrich.jpg" alt="user" class="user-image">
+                                <h3 class="name">Mr.orchh</h3>
+                                <i class="feedback">"Great burger with smooth and bold
+                                    flavour. Fast shipping too!"</i>
+                            </li>
+                            <li class="testimonial swiper-slide">
+                                <img src="image/cat.png" alt="user" class="user-image">
+                                <h3 class="name">Mr.Cat</h3>
+                                <i class="feedback">"Fantastic cold coffee. Fresh and
+                                    aromatic. Quick shipping!"</i>
+                            </li>
+                            <li class="testimonial swiper-slide">
+                                <img src="image/fox.jpg" alt="user" class="user-image">
+                                <h3 class="name">Mr.fox</h3>
+                                <i class="feedback">"Excellent quality! Fresh beans and
+                                    quick delivery. Hightly recommend."</i>
+                            </li>
+                            <li class="testimonial swiper-slide">
+                                <img src="image/dog.jpg" alt="user" class="user-image">
+                                <h3 class="name">Mr.dog</h3>
+                                <i class="feedback">"Best strawberry drink I've tried! smooth and
+                                    flavorful. Arrived promptly."</i>
+                            </li>
+                        </ul>
+
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-slide-button
+                        swiper-button-prev"></div>
+                        <div class="swiper-slide-button
+                        swiper-button-next"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- gallery section -->
+        <section class="gallery-section" id="gallery">
+            <h2 class="section-title">Gallery</h2>
+            <div class="section-content">
+                <ul class="gallery-list">
+                    <li class="gallery-item">
+                        <img src="image/gallery1.jpg" alt="gallery" class="gallery-image">
+                    </li>
+                    <li class="gallery-item">
+                        <img src="image/gallery2.jpg" alt="gallery" class="gallery-image">
+                    </li>
+                    <li class="gallery-item">
+                        <img src="image/gallery3.jpg" alt="gallery" class="gallery-image">
+                    </li>
+                    <li class="gallery-item">
+                        <img src="image/gallery4.jpg" alt="gallery" class="gallery-image">
+                    </li>
+                    <li class="gallery-item">
+                        <img src="image/gallery5.jpg" alt="gallery" class="gallery-image">
+                    </li>
+                    <li class="gallery-item">
+                        <img src="image/gallery6.jpg" alt="gallery" class="gallery-image">
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- contact section -->
+        <section class="contact-section" id="contact">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="section-content">
+                <ul class="contact-info-list">
+                    <li class="contact-info">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        <p>GVCW+P3C, VV Rd, Vidya Nagar, Mandya, Karnataka 571401</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-regular fa-envelope"></i>
+                        <p>info@CaféCoffeeDaywebsite.com</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-solid fa-phone"></i>
+                        <p>+91 9947890998</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-regular fa-clock"></i>
+                        <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-regular fa-clock"></i>
+                        <p>Saturday: 10:00 AM - 3:00 PM</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-regular fa-clock"></i>
+                        <p>Sunday: Closed</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-solid fa-globe"></i>
+                        <p>www.CaféCoffeeDay.com</p>
+                    </li>
+                </ul>
+
+                <form action="#" class="contact-form">
+                    <input type="text" placeholder="Your name" class="form-input" 
+                    requried>
+                    <input type="email" placeholder="Your email" class="form-input" 
+                    requried>
+                    <textarea placeholder="Your message" class="form-input" 
+                    required></textarea>
+                    <button class="submit-button">Submit</button>
+                </form>
+            </div>
+        </section>
+
+        <!--  footer section -->
+        <footer class="footer-section">
+            <div class="section-content">
+                <p class="copyright-text">@ 2025 Café Coffee Day</p>
+
+                <div class="social-link-list">
+                  <div class="social-link-list">
+                        <a href="#" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>  
+                </div>
+
+                <p class="policy-text">
+                    <a href="#" class="policy-link">Privacy policy</a>
+                    <spain class="separator"></spain>
+                    <a href="#" class="policy-link">. Refund policy</a>
+                </p>
+            </div>
+        </footer>
+    </main>
+    <!-- kinking swiper script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+    <!-- linking custom script-->
+    <script src="script.js"></script>
+</body>
+</html>

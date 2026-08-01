@@ -1,0 +1,314 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* Background */
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(
+        rgba(246,241,232,0.65),
+        rgba(246,241,232,0.65)
+    ),
+    url(img2/000.jpg);
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+/* Container */
+
+.container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* Login Box */
+
+.login-box{
+
+    width:430px;
+    padding:40px;
+
+    background:rgba(255,252,247,0.88);
+
+    border-radius:20px;
+
+    backdrop-filter:blur(8px);
+
+    border:1px solid #DCC7AE;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+    animation:fadeUp .8s ease;
+
+}
+
+/* Logo */
+
+.logo{
+    width:90px;
+    display:block;
+    margin:auto;
+    margin-bottom:15px;
+}
+
+/* Heading */
+
+.login-box h1{
+
+    color:#5B3A29;
+
+    text-align:center;
+
+    font-size:34px;
+
+    margin-bottom:5px;
+
+}
+
+.login-box p{
+
+    color:#8B6A4F;
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+/* Input */
+
+.input-box{
+
+    position:relative;
+
+    margin-bottom:20px;
+
+}
+
+.input-box input{
+
+    width:100%;
+
+    height:55px;
+
+    border:2px solid #D8C2A8;
+
+    border-radius:35px;
+
+    background:#FFFDF9;
+
+    color:#5A3E2B;
+
+    font-size:16px;
+
+    padding:0 50px 0 20px;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+.input-box input::placeholder{
+
+    color:#A1887F;
+
+}
+
+.input-box input:focus{
+
+    border-color:#A67B5B;
+
+    box-shadow:0 0 12px rgba(166,123,91,.30);
+
+}
+
+/* Eye */
+
+.password-box i{
+
+    position:absolute;
+
+    right:18px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#8B6A4F;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.password-box i:hover{
+
+    color:#5B3A29;
+
+}
+
+/* Remember */
+
+.options{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+    font-size:14px;
+
+    color:#6F4E37;
+
+}
+
+.options a{
+
+    color:#864845;
+
+    text-decoration:none;
+
+}
+
+.options a:hover{
+
+    color:#5A3E2B;
+
+}
+
+/* Login Button */
+
+.login-btn{
+
+    width:100%;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:35px;
+
+    background:#864845;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.login-btn:hover{
+
+    background:#562220;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 20px rgba(167,55,50,.25);
+
+}
+
+/* Signup */
+
+.signup-link{
+
+    margin-top:25px;
+
+    text-align:center;
+
+    color:#6F4E37;
+
+}
+
+.signup-link a{
+
+    color:#864845;
+
+    font-weight:600;
+
+    text-decoration:none;
+
+}
+
+.signup-link a:hover{
+
+    color:#5A3E2B;
+
+}
+
+/* Message */
+
+#message{
+
+    margin-top:15px;
+
+    text-align:center;
+
+    font-weight:600;
+
+}
+
+/* Animation */
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+/* Responsive */
+
+@media(max-width:500px){
+
+.login-box{
+
+width:100%;
+padding:30px 20px;
+
+}
+
+.login-box h1{
+
+font-size:28px;
+
+}
+
+}

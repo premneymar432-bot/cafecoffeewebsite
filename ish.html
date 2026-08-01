@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Bliss</title>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2.4.1/dist/email.min.js"></script>
+  <style>
+    /* --- Global Styles --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background-color: #8beaea;
+      color: #333;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+    }
+
+    /* --- Header --- */
+    header {
+      background: #1d3557;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+    }
+    header .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+    nav ul li a {
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav ul li a:hover {
+      color: #a8dadc;
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1551776235-dde6d4829803?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+    .hero h1 {
+      font-size: 50px;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    .hero .btn {
+      background: #e63946;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 18px;
+    }
+    .hero .btn:hover {
+      background: #ff6b6b;
+    }
+
+    /* --- Sections --- */
+    section {
+      padding: 60px 80px;
+      text-align: center;
+    }
+    section h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #1d3557;
+    }
+
+    /* --- About --- */
+    .about p {
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    /* --- Rooms --- */
+    .room-list {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+    .room {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      width: 300px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .room:hover {
+      transform: scale(1.05);
+    }
+    .room img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .room h3 {
+      color: #1d3557;
+      margin: 15px 0;
+    }
+    .room p {
+      padding: 0 15px;
+      font-size: 15px;
+    }
+    .room span {
+      display: block;
+      padding: 10px;
+      font-weight: bold;
+      color: #e63946;
+    }
+
+    /* --- Booking Form --- */
+    .booking-container {
+      background-color: white;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    label {
+      text-align: left;
+      font-weight: 500;
+    }
+    input, select, textarea {
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      width: 100%;
+    }
+    button[type="submit"] {
+      background-color: #1d3557;
+      color: white;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+    button[type="submit"]:hover {
+      background-color: #457b9d;
+    }
+
+    /* --- Auth Forms (Login / Signup) --- */
+    .auth-container {
+      display: none;
+      background: rgba(0,0,0,0.6);
+      height: 100vh;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      justify-content: center;
+      align-items: center;
+    }
+    .auth-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 350px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .auth-box h2 {
+      margin-bottom: 20px;
+      color: #1d3557;
+    }
+    .auth-box input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .auth-box button {
+      background: #1d3557;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+    }
+    .auth-box p {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    .auth-box a {
+      color: #e63946;
+      cursor: pointer;
+    }
+
+    /* --- Footer --- */
+    footer {
+      background: #1d3557;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Signup & Login -->
+  <div class="auth-container" id="signupPage">
+    <div class="auth-box">
+      <h2>Create Account</h2>
+      <input type="text" id="signupName" placeholder="Full Name" required>
+      <input type="email" id="signupEmail" placeholder="Email" required>
+      <input type="password" id="signupPassword" placeholder="Password" required>
+      <button onclick="signup()">Sign Up</button>
+      <p>Already have an account? <a onclick="showLogin()">Login</a></p>
+    </div>
+  </div>
+
+  <div class="auth-container" id="loginPage">
+    <div class="auth-box">
+      <h2>Login</h2>
+      <input type="email" id="loginEmail" placeholder="Email" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <button onclick="login()">Login</button>
+      <p>Don’t have an account? <a onclick="showSignup()">Sign Up</a></p>
+    </div>
+  </div>
+
+  <!-- Main Page -->
+  <div id="mainPage" style="display:none;">
+
+    <header>
+      <div class="logo">Hotel Bliss</div>
+      <nav>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#booking">Booking</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="hero" class="hero">
+      <h1>Welcome to Hotel Bliss</h1>
+      <p>Your comfort is our top priority.</p>
+      <a href="#booking" class="btn">Book Now</a>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About Us</h2>
+      <p>Hotel Bliss is a luxury destination offering comfort, elegance, and top-tier service. Whether for business or pleasure, your stay will be unforgettable.</p>
+    </section>
+
+    <section id="rooms" class="rooms">
+      <h2>Our Rooms</h2>
+      <div class="room-list">
+        <div class="room">
+          <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02b3?auto=format&fit=crop&w=800&q=80" alt="Standard Room">
+          <h3>Standard Room</h3>
+          <p>Elegant and cozy for a peaceful night.</p>
+          <span>$99/night</span>
+        </div>
+        <div class="room">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Deluxe Room">
+          <h3>Deluxe Room</h3>
+          <p>Spacious room with luxury touches and amenities.</p>
+          <span>$149/night</span>
+        </div>
+        <div class="room">
+          <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f8a?auto=format&fit=crop&w=800&q=80" alt="Suite">
+          <h3>Suite</h3>
+          <p>Luxury suite with panoramic views and premium features.</p>
+          <span>$199/night</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <h2>Book Your Stay</h2>
+      <div class="booking-container">
+        <form id="bookingForm">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" required>
+
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required>
+
+          <label for="checkin">Check-In Date</label>
+          <input type="date" id="checkin" name="checkin" required>
+
+          <label for="checkout">Check-Out Date</label>
+          <input type="date" id="checkout" name="checkout" required>
+
+          <label for="roomType">Room Type</label>
+          <select id="roomType" name="roomType" required>
+            <option value="">-- Select Room Type --</option>
+            <option value="Standard Room">Standard Room - $99/night</option>
+            <option value="Deluxe Room">Deluxe Room - $149/night</option>
+            <option value="Suite">Suite - $199/night</option>
+          </select>
+
+          <label for="guests">Number of Guests</label>
+          <input type="number" id="guests" name="guests" min="1" max="10" required>
+
+          <label for="requests">Special Requests</label>
+          <textarea id="requests" name="requests" rows="4" placeholder="Any special requests..."></textarea>
+
+          <button type="submit">Book Now</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Hotel Bliss. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- Script -->
+  <script>
+    emailjs.init("YOUR_EMAILJS_PUBLIC_KEY"); // Replace with your EmailJS public key
+
+    // Show login/signup
+    window.onload = function() {
+      document.getElementById("signupPage").style.display = "flex";
+    }
+
+    function showLogin() {
+      document.getElementById("signupPage").style.display = "none";
+      document.getElementById("loginPage").style.display = "flex";
+    }
+
+    function showSignup() {
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("signupPage").style.display = "flex";
+    }
+
+    function signup() {
+      let email = document.getElementById("signupEmail").value;
+      let pass = document.getElementById("signupPassword").value;
+      localStorage.setItem("hotelUser", JSON.stringify({ email, pass }));
+      alert("Signup successful!");
+      showLogin();
+    }
+
+    function login() {
+      let email = document.getElementById("loginEmail").value;
+      let pass = document.getElementById("loginPassword").value;
+      let user = JSON.parse(localStorage.getItem("hotelUser"));
+      if (user && user.email === email && user.pass === pass) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainPage").style.display = "block";
+      } else {
+        alert("Invalid credentials!");
+      }
+    }
+
+    // EmailJS Booking Form
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
+        from_name: document.getElementById("fullName").value,
+        email: document.getElementById("email").value,
+        checkin: document.getElementById("checkin").value,
+        checkout: document.getElementById("checkout").value,
+        roomType: document.getElementById("roomType").value,
+        guests: document.getElementById("guests").value,
+        requests: document.getElementById("requests").value
+      })
+      .then(() => {
+        alert("Booking sent successfully!");
+        document.getElementById("bookingForm").reset();
+      }, (error) => {
+        alert("Failed to send booking: " + JSON.stringify(error));
+      });
+    });
+  </script>
+</body>
+</html>

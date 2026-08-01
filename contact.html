@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Bar Order Form</title>
+  <link rel="stylesheet" href="contact.css" />
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <script>
+    (function() {
+      emailjs.init("i-CGn-zs9oWXAlH6F"); // Replace with your EmailJS Public Key
+    })();
+  </script>
+</head>
+<body>
+  <div class="contact-container">
+    <h2>☕ Order Here</h2>
+    <form id="orderForm">
+      <label>Full Name</label>
+      <input type="text" name="name" placeholder="Your name" required />
+
+      <label>Email Address</label>
+      <input type="email" name="email" placeholder="@gmail.com" required />
+
+      <label>Phone Number</label>
+      <input type="tel" name="phone" placeholder="+91 0000000000" required />
+
+      <label>Select Item</label>
+      <select name="item" required>
+        <option value="">--Choose an Item--</option>
+        <option>Espresso</option>
+        <option>Cappuccino</option>
+        <option>Frappe</option>
+        <option>Garlic Bread</option>
+        <option>Burger</option>
+        <option>French Fries</option>
+      </select>
+
+      <label>Quantity</label>
+      <input type="number" name="quantity" min="1" required />
+
+      <label>Feedback</label>
+      <textarea name="feedback" rows="4" placeholder="Share your experience..."></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+    <p id="responseMessage"></p>
+  </div>
+
+  <script>
+    // Form submission
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      emailjs.sendForm('prem@123', 'template_1ozxlg6', this)
+        .then(() => {
+          document.getElementById('responseMessage').innerText = "✅ Your order has been sent successfully!";
+          this.reset();
+        }, (error) => {
+          document.getElementById('responseMessage').innerText = "❌ Failed to send order. Please try again!";
+          console.error('Error:', error);
+        });
+    });
+  </script>
+</body>
+</html>
